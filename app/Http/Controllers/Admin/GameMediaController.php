@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Game;
 use App\Models\GameMedia;
+use App\Support\MediaLink;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use App\Support\MediaLink;
 
 class GameMediaController extends Controller
 {
     private const IMAGE_LIMIT_MB = 10;
+
     private const VIDEO_LIMIT_MB = 100;
 
     public function index(Game $game)
@@ -32,7 +33,7 @@ class GameMediaController extends Controller
             'files.*' => [
                 'file',
                 'mimetypes:image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime',
-                'max:' . (self::VIDEO_LIMIT_MB * 1024),
+                'max:'.(self::VIDEO_LIMIT_MB * 1024),
             ],
         ], [
             'files.required' => 'Pilih minimal satu file.',
@@ -49,7 +50,7 @@ class GameMediaController extends Controller
 
             if ($file->getSize() > $limit * 1024 * 1024) {
                 return back()->withErrors([
-                    'files' => $file->getClientOriginalName() . " melebihi batas {$limit}MB untuk " . ($isVideo ? 'video' : 'gambar') . '.',
+                    'files' => $file->getClientOriginalName()." melebihi batas {$limit}MB untuk ".($isVideo ? 'video' : 'gambar').'.',
                 ]);
             }
         }
@@ -65,7 +66,7 @@ class GameMediaController extends Controller
             ]);
         }
 
-        return back()->with('success', count($request->file('files')) . ' file berhasil diunggah.');
+        return back()->with('success', count($request->file('files')).' file berhasil diunggah.');
     }
 
     public function reorder(Request $request, Game $game)
@@ -87,8 +88,7 @@ class GameMediaController extends Controller
     public function destroy(GameMedia $media)
     {
         $this->authorizeGame($media->game);
-        
-        Storage::disk('public')->delete($media->path);
+
         if ($media->path) {
             Storage::disk('public')->delete($media->path);
         }
