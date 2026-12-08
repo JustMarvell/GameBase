@@ -6,7 +6,7 @@ The scrapper will scrape game title, description, screenshoot/media, genre, rele
 
 Install the required library
 ```python
-pip install yt-dlp request
+pip install yt-dlp requests
 ```
 You can set the file name, number of games, and other stuff at the top of the script
 ```python
